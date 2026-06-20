@@ -1,17 +1,214 @@
-* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-body { background-color: #f0f8ff; color: #333; margin: 0; padding: 0; }
-.container { max-width: 800px; margin: 50px auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-top: 5px solid #0056b3; }
-.login-box { max-width: 400px; margin: 100px auto; }
-h2 { color: #0056b3; text-align: center; }
-.form-group { margin-bottom: 15px; }
-label { display: block; margin-bottom: 5px; font-weight: bold; color: #0056b3; }
-input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
-button { width: 100%; padding: 10px; background-color: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
-button:hover { background-color: #004494; }
-.nav { background-color: #0056b3; padding: 15px; text-align: center; }
-.nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-table, th, td { border: 1px solid #ddd; }
-th, td { padding: 12px; text-align: left; }
-th { background-color: #0056b3; color: white; }
-.alert { padding: 10px; background-color: #d4edda; color: #155724; margin-bottom: 15px; border-radius: 4px; }
+/* ==========================================
+   TEMA: Warm & Simple (Fotokopi Monitoring)
+   ========================================== */
+
+* { 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+}
+
+/* Latar belakang hangat (Soft Cream/Off-White) agar mata tidak lelah */
+body { 
+    background-color: #faf6f0; 
+    color: #3a312c; 
+    line-height: 1.6;
+}
+
+/* Navigasi atas dengan warna cokelat bumi gelap yang kontras */
+.nav { 
+    background-color: #2d2421; 
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav a { 
+    color: #f4ede4; 
+    text-decoration: none; 
+    margin-right: 20px; 
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.nav a:hover { 
+    color: #e67e22; /* Aksen oranye hangat saat di-hover */
+}
+
+/* Wadah utama konten */
+.container { 
+    max-width: 1100px; 
+    margin: 40px auto; 
+    background: #ffffff; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(58, 49, 44, 0.06); 
+    border-top: 5px solid #c05621; /* Aksen Terakota di bagian atas */
+}
+
+/* Khusus kotak login agar tetap proporsional di tengah */
+.login-box { 
+    max-width: 400px; 
+    margin: 100px auto; 
+}
+
+h2 { 
+    color: #c05621; 
+    text-align: center; 
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Formulir Interaktif */
+.form-group { 
+    margin-bottom: 20px; 
+}
+
+label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+    color: #5a4b41; 
+    font-size: 14px;
+}
+
+input, select { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #e6dfd5; 
+    border-radius: 6px; 
+    background-color: #fff;
+    color: #3a312c;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #c05621;
+    box-shadow: 0 0 0 3px rgba(192, 86, 33, 0.15);
+}
+
+/* Tombol Utama dengan warna Terakota */
+button, .btn-primary { 
+    width: 100%; 
+    padding: 12px; 
+    background-color: #c05621; 
+    color: white; 
+    border: none; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-size: 15px; 
+    font-weight: bold; 
+    transition: background-color 0.2s ease;
+}
+
+button:hover, .btn-primary:hover { 
+    background-color: #9c4216; 
+}
+
+/* Notifikasi / Alert hangat */
+.alert { 
+    padding: 12px; 
+    background-color: #fbeee6; 
+    color: #d35400; 
+    border-left: 4px solid #c05621; 
+    margin-bottom: 20px; 
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Desain Tabel Rekapitulasi & Riwayat CRUD */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+    font-size: 14px;
+}
+
+table, th, td { 
+    border: 1px solid #f0eae1; 
+}
+
+th { 
+    background-color: #eddcd2; /* Warna tan muda yang lembut untuk header */
+    color: #4a3b32; 
+    padding: 12px; 
+    font-weight: 600; 
+    text-align: left;
+}
+
+td { 
+    padding: 12px; 
+    color: #4a423d;
+    background-color: #fff;
+}
+
+tr:nth-child(even) td { 
+    background-color: #fdfbf9; /* Zebra striping tipis bernuansa hangat */
+}
+
+/* Tombol Aksi CRUD Tambahan (Untuk Tahap 2 & 3) */
+.btn-edit {
+    display: inline-block; /* Memastikan elemen merespons margin dengan sempurna */
+    padding: 6px 12px;
+    background-color: #f39c12;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 12px; /* Mengubah jarak kanan dari 5px menjadi 12px agar lebih renggang */
+}
+
+.btn-edit:hover {
+    background-color: #d6860b;
+}
+
+.btn-hapus {
+    display: inline-block; /* Disamakan agar posisi tegak lurusnya tetap sejajar */
+    padding: 6px 12px;
+    background-color: #c0392b;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-hapus {
+    padding: 6px 12px;
+    background-color: #c0392b;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-hapus:hover {
+    background-color: #a62c20;
+}
+
+
+/* Tata letak fleksibel untuk membagi Formulir dan Tabel nantinya */
+.dashboard-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.grid-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.grid-table {
+    flex: 2;
+    min-width: 500px;
+}
